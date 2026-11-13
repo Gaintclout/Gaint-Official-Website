@@ -128,26 +128,32 @@ export default function Footer() {
 
           <ul className="space-y-2">
             <li>
-              <a href="#" className="hover:text-[#c5a77b] transition-colors">
-                AI & ML Solutions
+              <a
+                href="/services"
+                className="hover:text-[#c5a77b] transition-colors"
+              >
+                Custom AI Agents
               </a>
             </li>
 
             <li>
-              <a href="#" className="hover:text-[#c5a77b] transition-colors">
-                Cloud Integration
+              <a
+                href="/services"
+                className="hover:text-[#c5a77b] transition-colors"
+              >
+                SEO Website Development
               </a>
             </li>
 
             <li>
-              <a href="#" className="hover:text-[#c5a77b] transition-colors">
-                IT Consulting
+              <a href="/pqc" className="hover:text-[#c5a77b] transition-colors">
+                Post-Quantum Security
               </a>
             </li>
 
             <li>
-              <a href="#" className="hover:text-[#c5a77b] transition-colors">
-                Data Analytics
+              <a href="/qkd" className="hover:text-[#c5a77b] transition-colors">
+                Quantum Key Distribution
               </a>
             </li>
 

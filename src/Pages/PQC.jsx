@@ -12,6 +12,7 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
+  ReferenceLine,
   ResponsiveContainer,
 } from "recharts";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
@@ -21,11 +22,14 @@ import ScrollToTop from "@/components/ScrollToTop";
 
 import { Atom, Sparkles } from "lucide-react";
 
-const pqcData = [
-  { year: 2022, India: 20, Global: 35 },
-  { year: 2023, India: 40, Global: 50 },
-  { year: 2024, India: 65, Global: 70 },
-  { year: 2025, India: 80, Global: 85 },
+const pqcRoadmapData = [
+  { year: 2024, target: 10, milestone: "NIST PQC standards published" },
+  { year: 2025, target: 20, milestone: "Inventory and crypto-agility planning" },
+  { year: 2026, target: 35, milestone: "Discover and prioritize cryptographic risk" },
+  { year: 2027, target: 50, milestone: "Pilot hybrid and PQC deployments" },
+  { year: 2028, target: 65, milestone: "Migrate high-risk services" },
+  { year: 2029, target: 82, milestone: "Validate, audit and remediate" },
+  { year: 2030, target: 100, milestone: "High-value key-establishment target" },
 ];
 
 export default function PQCProductPage() {
@@ -177,22 +181,24 @@ export default function PQCProductPage() {
         </div>
       </section>
 
-      {/* FUNDING & CHARTS */}
+      {/* STANDARDS & TRANSITION ROADMAP */}
       <section className="py-20 bg-[#040b18]/90 border-t border-cyan-800">
         <h2 className="text-3xl font-semibold text-center text-cyan-400 mb-8">
-          Funding & Global PQC Adoption
+          PQC Standards & Transition Roadmap to 2030
         </h2>
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 px-6">
           <div>
             <h3 className="text-2xl font-semibold mb-4 text-cyan-300">
-              Government & R&D Initiatives
+              Standards-Based Migration Priorities
             </h3>
             <ul className="list-disc list-inside text-gray-300 space-y-3">
               <li>
                 India’s Quantum Mission — National Quantum Communication
                 Network.
               </li>
-              <li>NIST PQC Standardization (Kyber, Dilithium).</li>
+              <li>
+                NIST FIPS 203, 204 and 205: ML-KEM, ML-DSA and SLH-DSA.
+              </li>
               <li>
                 Collaboration with MEITY, DRDO, ISRO & academic institutions.
               </li>
@@ -200,29 +206,81 @@ export default function PQCProductPage() {
                 GAINT PQC Labs: Hyderabad (India) — Prototype & Simulation Hub.
               </li>
             </ul>
+            <p className="mt-6 text-sm leading-relaxed text-gray-400">
+              NIST IR 8547 calls for federal high-value and high-impact systems
+              to use post-quantum key establishment by 2030 and begins
+              deprecating quantum-vulnerable public-key cryptography after
+              2030. Read the{" "}
+              <a
+                href="https://csrc.nist.gov/pubs/ir/8547/final"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-cyan-300 underline decoration-cyan-500/60 underline-offset-4 hover:text-cyan-200"
+              >
+                official NIST transition guidance
+              </a>
+              .
+            </p>
           </div>
-          <div className="h-64 bg-gray-900/60 p-4 rounded-xl border border-cyan-700">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={pqcData}>
+          <div className="rounded-xl border border-cyan-700 bg-gray-900/60 p-4">
+            <div className="mb-3">
+              <h3 className="text-lg font-semibold text-cyan-100">
+                Recommended Migration Readiness Target
+              </h3>
+              <p className="text-xs text-gray-400">
+                GAINT planning roadmap—not measured market adoption or a
+                statistical forecast.
+              </p>
+            </div>
+            <div className="h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart
+                  data={pqcRoadmapData}
+                  margin={{ top: 12, right: 20, left: 0, bottom: 8 }}
+                >
                 <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                 <XAxis dataKey="year" stroke="#94a3b8" />
-                <YAxis stroke="#94a3b8" />
-                <Tooltip />
+                <YAxis
+                  domain={[0, 100]}
+                  ticks={[0, 25, 50, 75, 100]}
+                  stroke="#94a3b8"
+                  tickFormatter={(value) => `${value}%`}
+                />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "#0f172a",
+                    border: "1px solid #0e7490",
+                    borderRadius: "0.75rem",
+                  }}
+                  labelStyle={{ color: "#cffafe" }}
+                  formatter={(value, name, item) => [
+                    `${value}% — ${item.payload.milestone}`,
+                    "Readiness target",
+                  ]}
+                />
                 <Legend />
+                <ReferenceLine
+                  x={2030}
+                  stroke="#f59e0b"
+                  strokeDasharray="5 5"
+                  label={{
+                    value: "NIST federal target",
+                    position: "insideTopRight",
+                    fill: "#fbbf24",
+                    fontSize: 12,
+                  }}
+                />
                 <Line
                   type="monotone"
-                  dataKey="India"
+                  dataKey="target"
+                  name="Readiness target"
                   stroke="#06b6d4"
                   strokeWidth={3}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="Global"
-                  stroke="#a855f7"
-                  strokeWidth={3}
+                  activeDot={{ r: 7 }}
                 />
               </LineChart>
-            </ResponsiveContainer>
+              </ResponsiveContainer>
+            </div>
           </div>
         </div>
       </section>
@@ -233,14 +291,18 @@ export default function PQCProductPage() {
           Partner with GAINT — Build India’s Quantum-Secure Future
         </h2>
         <p className="text-gray-400 mb-10 max-w-3xl mx-auto">
-          Collaborate with us in advancing PQC research, integration, and
-          deployment across national and global security networks.
+          Discover KAVACH-Q, GAINT's quantum-safe migration platform for
+          cryptographic discovery, quantum-risk scoring, migration planning and
+          compliance-ready evidence.
         </p>
         <a
-          href="https://kavachq.com"
+          href="https://kavachq.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Explore the KAVACH-Q post-quantum migration platform"
           className="bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-8 py-3 rounded-full shadow-lg hover:shadow-cyan-400/30 transition"
         >
-          Connect with GAINT Team
+          Explore the KAVACH-Q Platform
         </a>
       </section>
 

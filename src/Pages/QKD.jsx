@@ -46,8 +46,63 @@ export default function QKDPage() {
           About QKD
         </h2>
         <p className="text-xl md:text-3xl text-gray-600 leading-relaxed">
-          Quantum Key Distribution (QKD) leverages quantum mechanics principles—superposition and entanglement—to securely exchange encryption keys between two parties. Unlike classical cryptography, QKD instantly detects eavesdropping attempts, ensuring ultra-secure communication in the post-quantum era.
+          Quantum Key Distribution uses quantum states to establish shared keys
+          and can reveal interception attempts on the quantum channel. QKD is
+          not a replacement for data encryption; it works with key management,
+          authenticated classical channels and symmetric encryption as part of
+          a complete security architecture.
         </p>
+      </section>
+
+      {/* ================= QKD SOLUTIONS ================= */}
+      <section className="bg-white px-6 py-16 md:px-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto mb-10 max-w-4xl text-center">
+            <h2 className="mb-4 text-4xl font-bold text-indigo-700 md:text-5xl">
+              Quantum Key Distribution Solutions &amp; Integration
+            </h2>
+            <p className="text-lg leading-relaxed text-gray-600 md:text-xl">
+              GAINT's QKD research roadmap is designed for organizations
+              evaluating quantum-secure communications, hybrid cryptography and
+              secure key-management infrastructure.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              {
+                title: "QKD Feasibility & Architecture",
+                text: "Assess communication links, trust boundaries, deployment constraints and suitable QKD network architectures.",
+              },
+              {
+                title: "Quantum Key Management",
+                text: "Prototype secure key lifecycle workflows connecting QKD-generated keys with enterprise encryption systems.",
+              },
+              {
+                title: "Hybrid Security Integration",
+                text: "Plan QKD, post-quantum cryptography and symmetric encryption together for defense-in-depth migration.",
+              },
+            ].map((item) => (
+              <article
+                key={item.title}
+                className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-6 shadow-sm"
+              >
+                <h3 className="mb-3 text-xl font-bold text-indigo-800">
+                  {item.title}
+                </h3>
+                <p className="leading-relaxed text-gray-700">{item.text}</p>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-8 text-center text-gray-600">
+            For software-based quantum-safe migration, explore the{" "}
+            <Link to="/pqc" className="font-semibold text-indigo-700 underline underline-offset-4">
+              KAVACH-Q post-quantum security platform
+            </Link>
+            .
+          </p>
+        </div>
       </section>
 
       {/* ================= R&D ROADMAP ================= */}
@@ -162,8 +217,12 @@ export default function QKDPage() {
       {/* ================= QaaS PRICING ================= */}
       <section className="py-16 md:py-20 bg-white px-6 md:px-16">
         <h2 className="text-4xl md:text-6xl font-bold text-center mb-12 text-indigo-700">
-          QaaS Pricing
+          Planned QaaS Service Model
         </h2>
+        <p className="mx-auto mb-10 max-w-3xl text-center text-lg text-gray-600">
+          Indicative tiers for roadmap planning; final scope and pricing depend
+          on infrastructure, distance, integration and security requirements.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {[
             { tier: "Starter", price: "₹49,000/mo", features: ["10 Quantum-secure connections", "Basic API Access", "Key refresh every 30s", "Email support"] },
@@ -184,9 +243,12 @@ export default function QKDPage() {
                       </li>
                     ))}
                   </ul>
-                  <button className="mt-auto w-full bg-indigo-600 text-white py-3 rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-md">
-                    Get Started
-                  </button>
+                  <Link
+                    to="/contact"
+                    className="mt-auto block w-full rounded-xl bg-indigo-600 py-3 text-center font-bold text-white shadow-md transition-all hover:bg-indigo-700"
+                  >
+                    Discuss Requirements
+                  </Link>
                 </CardContent>
               </Card>
             </motion.div>

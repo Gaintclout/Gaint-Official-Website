@@ -24,15 +24,15 @@ import ScrollToTop from "@/components/ScrollToTop";
 const services = [
   {
     icon: <BrainCircuit className="w-12 h-12 text-indigo-600 animate-pulse" />,
-    title: "AI Development",
-    desc: "Build intelligent systems with Machine Learning, Deep Learning, NLP, and Computer Vision.",
+    title: "Custom AI Agents & AI Development",
+    desc: "Build custom AI agents, RAG systems and intelligent automation using machine learning, NLP and computer vision.",
   },
   {
     icon: (
       <ChevronsLeftRightEllipsis className="w-12 h-12 text-indigo-600 animate-pulse" />
     ), // ✅ better than Code
-    title: "Mobile & Web Development",
-    desc: "Design responsive websites, scalable apps, and cross-platform mobile applications.",
+    title: "Custom Website & App Development",
+    desc: "Build fast, responsive, SEO-friendly websites, scalable web apps and cross-platform mobile applications.",
   },
   {
     icon: (
@@ -100,28 +100,21 @@ export default function ServicesOffered() {
         <div className="absolute inset-0 bg-black/40"></div>
 
         {/* Text Overlay */}
-        <div className="relative z-10 flex flex-col items-end text-right text-white px-8 md:px-24 max-w-4xl">
+        <div className="relative z-10 flex max-w-5xl flex-col items-end px-8 text-right text-white md:px-24">
           <h1
             className=" 
-         leading-none mb-6 animate-fadeInUp
+         leading-tight mb-6 animate-fadeInUp
         bg-gradient-to-r from-[#ffffff] to-[#ffffff] bg-clip-text text-transparent        
-        text-[100px] sm:text-[150px] md:text-[180px] lg:text-[200px] xl:text-[120px]
+        text-4xl sm:text-5xl md:text-6xl lg:text-7xl
         drop-shadow-[0_0_20px_rgba(0,0,0,0.4)]
       "
           >
-            GAINT
+            AI &amp; Software Services
           </h1>
 
-          <p className="text-xl sm:text-2xl md:text-4xl lg:text-5xl text-gray-200 max-w-[700px] leading-tight animate-fadeIn font-[Century Gothic]">
-            Transform Your
-            <br />
-            <span className="bg-gradient-to-r from-[#4285F4] to-[#34A853] bg-clip-text text-transparent ">
-              BUSINESS
-            </span>{" "}
-            with{" "}
-            <span className="bg-gradient-to-r from-[#34A853] to-[#4285F4] bg-clip-text text-transparent">
-              Seamless Solutions
-            </span>
+          <p className="max-w-[760px] text-lg leading-relaxed text-gray-200 animate-fadeIn font-[Century Gothic] sm:text-xl md:text-2xl lg:text-3xl">
+            Custom AI agents, SEO-friendly websites, scalable applications,
+            cybersecurity and digital solutions for growing organizations.
           </p>
         </div>
       </section>

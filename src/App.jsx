@@ -1,49 +1,59 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 
-import HomePage from "./Pages/Home.jsx";
-import About from "./Pages/About.jsx";
-import Contact from "./Pages/Contact.jsx";
-import DonorGO from "./Pages/Donorgo.jsx";
-import WellNestAI from "./Pages/Wellnestai.jsx";
-import ImmuneIQ from "./Pages/Immuneiq.jsx";
-import Service from "./Pages/Service.jsx";
-import InternsAppPage from "./Pages/InternsAppPage.jsx";
-import QKDPage from "./Pages/QKD.jsx";
-import PQC from "./Pages/PQC.jsx";
-import GIS from "./Pages/Gis.jsx";
-import Workshop from "./Pages/Workshop.jsx";
-import Career from "./Pages/Career.jsx";
-import Terms from "./Pages/Terms.jsx";
-import Privacy from "./Pages/Privacy.jsx";
-import GISPage from "./Pages/GISPage.jsx";
-import NotFound from "./Pages/NotFound.jsx";
 import SEO from "./components/SEO.jsx";
+
+const HomePage = lazy(() => import("./Pages/Home.jsx"));
+const About = lazy(() => import("./Pages/About.jsx"));
+const Contact = lazy(() => import("./Pages/Contact.jsx"));
+const DonorGO = lazy(() => import("./Pages/Donorgo.jsx"));
+const WellNestAI = lazy(() => import("./Pages/Wellnestai.jsx"));
+const ImmuneIQ = lazy(() => import("./Pages/Immuneiq.jsx"));
+const Service = lazy(() => import("./Pages/Service.jsx"));
+const InternsAppPage = lazy(() => import("./Pages/InternsAppPage.jsx"));
+const QKDPage = lazy(() => import("./Pages/QKD.jsx"));
+const PQC = lazy(() => import("./Pages/PQC.jsx"));
+const GIS = lazy(() => import("./Pages/Gis.jsx"));
+const Workshop = lazy(() => import("./Pages/Workshop.jsx"));
+const Career = lazy(() => import("./Pages/Career.jsx"));
+const Terms = lazy(() => import("./Pages/Terms.jsx"));
+const Privacy = lazy(() => import("./Pages/Privacy.jsx"));
+const GISPage = lazy(() => import("./Pages/GISPage.jsx"));
+const NotFound = lazy(() => import("./Pages/NotFound.jsx"));
+
 function App() {
   return (
     <>
       <SEO />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/donorgo" element={<DonorGO />} />
-        <Route path="/wellnestai" element={<WellNestAI />} />
-        <Route path="/immuneiq" element={<ImmuneIQ />} />
-        <Route path="/career" element={<Career />} />
-        <Route path="/service" element={<Service />} />
-        <Route path="/services" element={<Service />} />
-        <Route path="/demo" element={<HomePage />} />
-        <Route path="/internsapp" element={<InternsAppPage />} />
-        <Route path="/qkd" element={<QKDPage />} />
-        <Route path="/pqc" element={<PQC />} />
-        <Route path="/gis" element={<GIS />} />
-        <Route path="/workshop" element={<Workshop />} />
-        <Route path="/terms" element={<Terms />} />
-        <Route path="/privacy" element={<Privacy />} />
-        <Route path="/gispage" element={<GISPage />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-slate-950 text-white">
+            Loading GAINT Clout…
+          </div>
+        }
+      >
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/donorgo" element={<DonorGO />} />
+          <Route path="/wellnestai" element={<WellNestAI />} />
+          <Route path="/immuneiq" element={<ImmuneIQ />} />
+          <Route path="/career" element={<Career />} />
+          <Route path="/service" element={<Service />} />
+          <Route path="/services" element={<Service />} />
+          <Route path="/demo" element={<HomePage />} />
+          <Route path="/internsapp" element={<InternsAppPage />} />
+          <Route path="/qkd" element={<QKDPage />} />
+          <Route path="/pqc" element={<PQC />} />
+          <Route path="/gis" element={<GIS />} />
+          <Route path="/workshop" element={<Workshop />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/gispage" element={<GISPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </>
   );
 }

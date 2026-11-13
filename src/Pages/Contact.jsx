@@ -57,7 +57,7 @@ ${name}`,
           transition={{ duration: 0.8 }}
           className="text-4xl sm:text-5xl md:text-6xl mb-4"
         >
-          Get in Touch
+          Contact GAINT Clout Technologies
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
@@ -65,8 +65,9 @@ ${name}`,
           transition={{ delay: 0.4, duration: 0.8 }}
           className="text-base sm:text-lg md:text-2xl max-w-2xl mx-auto"
         >
-          Let’s collaborate to create cutting-edge AI and Quantum-driven
-          innovations that redefine the future.
+          Discuss custom AI agents, SEO-friendly websites, software,
+          cybersecurity, GIS and quantum-safe technology projects with our
+          Hyderabad team.
         </motion.p>
       </section>
 

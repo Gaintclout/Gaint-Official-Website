@@ -18,7 +18,7 @@ const products = [
 const navLinks = [
   { name: "Home", link: "/" },
   { name: "About", link: "/about" },
-  { name: "Services", link: "/service" },
+  { name: "Services", link: "/services" },
   { name: "GIS", link: "/gispage" },
   { name: "Careers", link: "/career" },
   { name: "Workshops", link: "/Workshop" },

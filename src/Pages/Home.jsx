@@ -21,6 +21,8 @@ import {
   Landmark,
   Building2,
   ShoppingBag,
+  ShieldCheck,
+  KeyRound,
   LineChart,
   Map,
 } from "lucide-react";
@@ -231,6 +233,12 @@ function Home() {
                   AI <span className="mx-0">&</span> Quantum Computing
                 </span>
               </p>
+              <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base md:text-lg">
+                <strong>GAINT Clout Technologies</strong> builds custom AI
+                agents, SEO-friendly websites, scalable web and mobile
+                applications, business automation and quantum-safe
+                cybersecurity solutions from Hyderabad, India.
+              </p>
             </div>
           </div>
         </div>
@@ -291,7 +299,7 @@ function Home() {
       - lg: 3 columns (small laptops)
       - xl: 5 columns (large desktops)
   */}{" "}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 md:gap-8 px-6 md:px-12 lg:px-20 place-items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 px-6 md:px-12 lg:px-20 place-items-center">
           {[
             {
               icon: (
@@ -445,10 +453,26 @@ function Home() {
               desc: "(Urban Noise Intelligence & Processing System)UNIPS is an AI-based platform for monitoring urban noise levels, analyzing environmental data, and supporting smart city decision-making.",
               link: "/gis",
             },
+            {
+              icon: (
+                <ShieldCheck className="w-10 h-10 md:w-12 md:h-12 text-[#4285F4] transition-transform duration-300 group-hover:scale-110 group-hover:text-blue-500" />
+              ),
+              name: "KAVACH-Q",
+              desc: "Post-quantum migration platform for cryptographic discovery, quantum-risk scoring, migration planning and compliance evidence.",
+              link: "/pqc",
+            },
+            {
+              icon: (
+                <KeyRound className="w-10 h-10 md:w-12 md:h-12 text-[#4285F4] transition-transform duration-300 group-hover:scale-110 group-hover:text-blue-500" />
+              ),
+              name: "QKD Research",
+              desc: "GAINT's research roadmap for quantum key distribution, secure key management and quantum-secure communications.",
+              link: "/qkd",
+            },
           ].map((product, i) => (
-            <a
+            <Link
               key={i}
-              href={product.link}
+              to={product.link}
               data-aos="fade-up"
               data-aos-delay={i * 50}
               className="group relative backdrop-blur-sm bg-white/20 border border-white/30 rounded-2xl shadow-md w-full max-w-[280px] h-[320px] text-center p-6 md:p-8 hover:scale-105 hover:shadow-blue-300/50 transition-all duration-300 overflow-hidden flex flex-col items-center"
@@ -466,7 +490,7 @@ function Home() {
               <p className="text-gray-600 text-sm md:text-base relative z-10 flex-grow overflow-hidden">
                 {product.desc}
               </p>
-            </a>
+            </Link>
           ))}
         </div>
       </section>

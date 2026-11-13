@@ -1,29 +1,64 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import {
+  DEFAULT_IMAGE,
+  SITE_URL,
+  getCanonicalPath,
+  pages,
+} from "../seoConfig";
 
-const SITE_URL = "https://gaintclout.com";
-const DEFAULT_IMAGE = `${SITE_URL}/images/og-image.png`;
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
-const pages = {
-  "/": {
-    title: "GAINT Clout Technologies | AI, Software & Cybersecurity Company",
-    description: "GAINT Clout Technologies is a Hyderabad-based technology company providing AI development, web and mobile applications, cybersecurity, quantum-safe solutions, GIS and digital transformation services.",
+const structuredData = {
+  "/about": {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About GAINT Clout Technologies",
+    url: `${SITE_URL}/about`,
+    mainEntity: { "@id": ORGANIZATION_ID },
   },
-  "/about": { title: "About GAINT Clout Technologies", description: "Learn about GAINT Clout Technologies, a Hyderabad technology company building practical AI, software, cybersecurity, quantum-safe and GIS solutions." },
-  "/service": { title: "AI, Software & Cybersecurity Services | GAINT", description: "Explore GAINT's AI development, web and mobile application, custom software, cybersecurity, GIS and digital transformation services in Hyderabad." },
-  "/services": { title: "AI, Software & Cybersecurity Services | GAINT", description: "Explore GAINT's AI development, web and mobile application, custom software, cybersecurity, GIS and digital transformation services in Hyderabad." },
-  "/pqc": { title: "Post-Quantum Cryptography Solutions | GAINT", description: "Prepare for quantum-era threats with GAINT's standards-based post-quantum cryptography research, migration planning and security solutions." },
-  "/qkd": { title: "Quantum Key Distribution Solutions | GAINT", description: "Discover GAINT's Quantum Key Distribution research, secure key-management roadmap and quantum-secure communication solutions." },
-  "/gis": { title: "AI-Powered GIS Solutions | GAINT", description: "Use AI-powered GIS, predictive mapping and location intelligence from GAINT to improve planning, monitoring and decision-making." },
-  "/internsapp": { title: "GAINT InternsHub | Internship Management Platform", description: "GAINT InternsHub is an internship management platform for organizing applications, student engagement, mentoring and program administration." },
-  "/contact": { title: "Contact GAINT Clout Technologies | Hyderabad", description: "Contact GAINT Clout Technologies in Hyderabad to discuss AI, custom software, cybersecurity, quantum-safe, GIS and digital transformation projects." },
-  "/career": { title: "Careers at GAINT Clout Technologies | Hyderabad", description: "Explore technology careers and opportunities at GAINT Clout Technologies in Hyderabad." },
-  "/donorgo": { title: "DonorGO Digital Giving Platform | GAINT", description: "Discover DonorGO, GAINT's digital platform designed to make donor engagement and giving simpler." },
-  "/wellnestai": { title: "WellNest AI Station | GAINT", description: "Explore WellNest AI Station, an intelligent wellness solution from GAINT Clout Technologies." },
-  "/immuneiq": { title: "GAINT ImmuneIQ | Intelligent Health Technology", description: "Learn about GAINT ImmuneIQ and its intelligent approach to health technology." },
-  "/workshop": { title: "AI Agent Workshop in Hyderabad | GAINT", description: "Join GAINT's hands-on AI Agent Workshop in Hyderabad and learn how to build intelligent automation." },
-  "/privacy": { title: "Privacy Policy | GAINT Clout Technologies", description: "Read the GAINT Clout Technologies privacy policy." },
-  "/terms": { title: "Terms and Conditions | GAINT Clout Technologies", description: "Read the terms and conditions for GAINT Clout Technologies." },
+  "/services": {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "AI, Website, Software and Cybersecurity Services",
+    url: `${SITE_URL}/services`,
+    provider: { "@id": ORGANIZATION_ID },
+    areaServed: { "@type": "Country", name: "India" },
+    serviceType: [
+      "Custom AI Agent Development",
+      "SEO-Friendly Website Development",
+      "Web and Mobile Application Development",
+      "Custom Software Development",
+      "Cybersecurity Services",
+      "GIS Solutions",
+    ],
+  },
+  "/pqc": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "KAVACH-Q",
+    url: "https://kavachq.com/",
+    applicationCategory: "SecurityApplication",
+    operatingSystem: "Web",
+    publisher: { "@id": ORGANIZATION_ID },
+    description: "A post-quantum migration platform for cryptographic discovery, quantum-risk scoring, migration planning and compliance evidence.",
+  },
+  "/qkd": {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Quantum Key Distribution Research and Solutions",
+    url: `${SITE_URL}/qkd`,
+    provider: { "@id": ORGANIZATION_ID },
+    areaServed: { "@type": "Country", name: "India" },
+    serviceType: "Quantum Key Distribution research, prototyping and integration",
+  },
+  "/contact": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact GAINT Clout Technologies",
+    url: `${SITE_URL}/contact`,
+    mainEntity: { "@id": ORGANIZATION_ID },
+  },
 };
 
 function setMeta(selector, attributes) {
@@ -45,7 +80,7 @@ export default function SEO() {
       description: "The requested page could not be found on the GAINT Clout Technologies website.",
       noindex: true,
     };
-    const canonicalPath = normalizedPath === "/service" ? "/services" : normalizedPath;
+    const canonicalPath = getCanonicalPath(normalizedPath);
     const canonical = `${SITE_URL}${canonicalPath === "/" ? "/" : canonicalPath}`;
 
     document.title = page.title;
@@ -68,6 +103,20 @@ export default function SEO() {
       document.head.appendChild(link);
     }
     link.href = canonical;
+
+    const existingStructuredData = document.getElementById("page-structured-data");
+    existingStructuredData?.remove();
+
+    const schema = structuredData[canonicalPath];
+    if (schema) {
+      const script = document.createElement("script");
+      script.id = "page-structured-data";
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
+    }
+
+    return () => document.getElementById("page-structured-data")?.remove();
   }, [pathname]);
 
   return null;

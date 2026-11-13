@@ -22,6 +22,10 @@ export default function EmployeeCard({ employee }) {
         <img
           src={employee.image}
           alt={employee.name}
+          width="112"
+          height="112"
+          loading="lazy"
+          decoding="async"
           onError={(e) => (e.target.src = "https://picsum.photos/100")}
           className="w-28 h-28 rounded-full border-[3px] border-orange-300 object-cover"
           style={employee.photoStyle || {}}

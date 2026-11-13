@@ -1,5 +1,20 @@
 const employees = [
   {
+    id: 13,
+    name: "Sudhakar",
+    role: "Director",
+    description:
+      "Director supporting organizational leadership, strategic planning, operations, and long-term business growth.",
+    image: "/images/Sudhakar.webp",
+    cover:
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1200&auto=format&fit=crop",
+    photoStyle: {
+      objectPosition: "center 20%",
+      transform: "scale(1.2)",
+    },
+  },
+
+  {
     id: 1,
     name: "Premji Boominathan",
     role: "Digital Program Head-AI",

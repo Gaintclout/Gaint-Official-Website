@@ -145,7 +145,7 @@ export default function About() {
     drop-shadow-[0_0_20px_rgba(0,0,0,0.4)]
   "
           >
-            THE BEST AI SOLUTION
+            About GAINT Clout Technologies
           </h1>
 
           <p
@@ -159,10 +159,10 @@ export default function About() {
     mt-4
   "
           >
-            Founded in 2024, Gaint is an AI-driven startup based in India. We
-            design and build intelligent systems that automate workflows,
-            augment decision-making, and unlock measurable growth across
-            industries.
+            Founded in 2024, GAINT Clout is a Hyderabad-based technology
+            company building custom AI agents, SEO-friendly websites, software,
+            cybersecurity, quantum-safe and GIS solutions for organizations
+            across India.
           </p>
         </div>
       </section>
