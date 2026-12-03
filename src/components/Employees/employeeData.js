@@ -32,20 +32,6 @@ const employees = [
     },
   },
   {
-    id: 2,
-    name: "Ganta Swamy",
-    role: "Vice President",
-    description:
-      "Experienced business leader overseeing strategic initiatives, organizational growth, operations, and long-term business development.",
-    image: "/images/GantaSwami.png",
-    cover:
-      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1200&auto=format&fit=crop",
-    photoStyle: {
-      objectPosition: "center",
-      transform: "scale(1.2)",
-    },
-  },
-  {
     id: 3,
     name: "Sharath",
     role: "HR Manager",
